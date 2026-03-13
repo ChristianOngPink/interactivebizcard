@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business Card</title>
+
+    <style>
+
+        body {
+            font-family: 'Times New Roman', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(163, 200, 168);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: black;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color:white;
+        }
+
+        .instruction {
+            margin-bottom: 30px;
+            font-style: italic;
+            color: white;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 400px;
+            height: 200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-container:hover .card-inner,
+        .card-container:focus-within .card-inner {
+            transform: rotateX(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            border: 2px solid rgba(0,0,0,0.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background: white;
+        }
+
+        .card-back {
+            transform: rotateX(180deg);
+            background: #ffffff;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .name {
+            font-size: 1.5rem;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .title {
+            color: rgb(63, 191, 140);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #4b5563;
+        }
+
+        .contact-info {
+            font-size: .9rem;
+            margin-bottom: 15px;
+        }
+
+
+        .btn {
+            background-color: rgb(63, 191, 140);
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background-color 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn:hover, .btn:focus {
+            background-color: rgb(63, 191, 112);
+            outline: 2px solid rgb(63, 191, 140);
+            outline-offset: 2px;
+        }
+
+        .social-link {
+            color: rgb(63, 191, 140);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover, .social-link:focus {
+            color:  rgb(63, 191, 140);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Christian Ong's Business Card</h1>
+    <p class="instruction">Hover over card to flip!</p>
+
+    <div class="card-container" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://media.licdn.com/dms/image/v2/D4E03AQE06-Cd2F1gYg/profile-displayphoto-shrink_200_200/B4EZcZP_.vH0Ag-/0/1748475315569?e=1775088000&v=beta&t=1H7SOEcc7a905YRy-T9a4vxIvLhLPznWkwxLY1Jxr0E" alt="Profile Image" class="profile-pic">
+                <div class="name">Christian Ong</div>
+                <div class="title">Investment Adviser Representative</div>
+                <a href="www.linkedin.com/in/christian-ong-734256363" class="social-link">LinkedIn Profile</a>
+            </div>
+
+            <div class="card-back">
+                <p class="bio">Creating financial plans to help families achieve financial success. Passionate about meeting new people and trying new foods.</p>
+                <div class="contact-info">
+                    <div> krikri.ong135@gmail.com</div>
+                    <div> (424)-477-4017</div>
+                </div>
+                <a href="https://scheduler.zoom.us/christian-ong/financial-assistance" class="btn">Schedule a Meeting</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
